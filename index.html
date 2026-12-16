@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Quiz Web App</title>
+</head>
+<body>
+<h1>Mini Quiz</h1>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+
+<script>
+const quiz = [
+  { q: "What does HTML stand for?",
+    options: ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language"],
+    answer: 0 },
+  { q: "Which tag creates a hyperlink?",
+    options: ["<link>", "<a>", "<href>"],
+    answer: 1 },
+  { q: "Which language styles web pages?",
+    options: ["Python", "SQL", "CSS"],
+    answer: 2 }
+];
+
+let current = 0, score = 0;
+
+function showQuestion() {
+  if (current >= quiz.length) {
+    document.getElementById("question").textContent = "Quiz finished!";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").textContent = "Score: " + score + " / " + quiz.length;
+    return;
+  }
+  const item = quiz[current];
+  document.getElementById("question").textContent = "Q" + (current + 1) + ": " + item.q;
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.onclick = () => { if (i === item.answer) score++; current++; showQuestion(); };
+    box.appendChild(btn);
+    box.appendChild(document.createElement("br"));
+  });
+}
+
+showQuestion();
+</script>
+</body>
+</html>
